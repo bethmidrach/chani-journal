@@ -15,13 +15,22 @@
   var hyh=heads.find(function(x){return x.textContent.trim()==='היום יום';});
   if(hyh){var hp=hyh.closest('.hani-panel');var hl=hp.querySelector('.hani-hy-link');var hb=hp.querySelector('.hani-hy-body');
    if(hb){if(hl)hl.remove();}
-   else if(!hl){var ha=document.createElement('a');ha.className='hani-hy-link';ha.href='https://text.chabadpedia.com/index.php?title=%D7%97%D7%91%22%D7%93%D7%98%D7%A7%D7%A1%D7%98:%D7%94%D7%99%D7%95%D7%9D_%D7%99%D7%95%D7%9D';ha.target='_blank';ha.rel='noopener noreferrer';ha.textContent='לקריאת היום יום בעברית';hyh.after(ha);}
+   else if(!hl){var lk=(window.HANI_HY_LINK||{})[day()];var ha=document.createElement('a');ha.className='hani-hy-link';ha.href=lk?lk[0]:'https://text.chabadpedia.com/index.php?title=%D7%97%D7%91%22%D7%93%D7%98%D7%A7%D7%A1%D7%98:%D7%94%D7%99%D7%95%D7%9D_%D7%99%D7%95%D7%9D';ha.target='_blank';ha.rel='noopener noreferrer';ha.textContent=lk?lk[1]:'לקריאת היום יום בעברית';hyh.after(ha);}
    var hc=(window.HANI_HY_CREDIT||{})[day()];var ex=hp.querySelector('.hani-hy-credit');
    if(hb&&hc){if(!ex){var ca=document.createElement('a');ca.className='hani-hy-credit';ca.href=hc;ca.target='_blank';ca.rel='noopener noreferrer';ca.textContent='תרגום ללשון הקודש: חב"דטקסט · CC BY-NC-SA 4.0';var sr=hp.querySelector('.hani-hy-src');(sr||hb).after(ca);}}
    else if(ex)ex.remove();}
   var h=heads.find(function(x){return x.textContent.trim()==='שער הביטחון';});
   if(h){var panel=h.closest('.hani-panel');
-   var render=function(){var e=(window.HANI_BITACHON||{})[day()];if(!e)return;var p=panel.querySelector('p');if(p&&p.textContent!==e.text)p.textContent=e.text;var sm=panel.querySelector('small');if(sm&&e.source&&sm.textContent!==e.source)sm.textContent=e.source;};
+   var h3=panel.querySelector('h3'),pr=panel.querySelector('p'),sm=panel.querySelector('small'),la=panel.querySelector('a');
+   if(!panel.__haniOrig)panel.__haniOrig={h3:h3?h3.style.display:'',h3t:h3?h3.textContent:'',p:pr?pr.textContent:'',sm:sm?sm.textContent:'',ahref:la?la.getAttribute('href'):'',atext:la?la.textContent:''};
+   var render=function(){
+    var e=(window.HANI_BITACHON||{})[day()];var o=panel.__haniOrig;
+    if(!e){if(h3){h3.style.display=o.h3;if(h3.textContent!==o.h3t)h3.textContent=o.h3t;}if(pr&&pr.textContent!==o.p)pr.textContent=o.p;if(sm&&sm.textContent!==o.sm)sm.textContent=o.sm;if(la){la.href=o.ahref;if(la.textContent!==o.atext)la.textContent=o.atext;}return;}
+    if(pr&&pr.textContent!==e.text)pr.textContent=e.text;
+    if(sm&&e.source&&sm.textContent!==e.source)sm.textContent=e.source;
+    if(h3){if(e.title){if(h3.textContent!==e.title)h3.textContent=e.title;h3.style.display=o.h3;}else h3.style.display='none';}
+    if(la){var ok=typeof e.url==='string'&&/^https?:\/\//i.test(e.url);la.href=ok?e.url:o.ahref;var lt=ok?'מקור':o.atext;if(la.textContent!==lt)la.textContent=lt;}
+   };
    if(window.HANI_BITACHON)render();
    else if(!window.__haniBit){window.__haniBit=1;var sc=document.createElement('script');sc.src='./bitachon-daily.js';sc.onload=render;document.head.append(sc);}
   }
