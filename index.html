@@ -48,15 +48,15 @@
  function addButton(){
   const old=document.querySelector('.cj-breathe-panel');
   const tab=document.querySelector('.hani-inner-title h1')?.textContent.trim();
-  const panel=tab==='בריאות ונפש' && [...document.querySelectorAll('section.hani-panel h2')].find(h=>h.textContent.trim()==='נפש')?.closest('section');
+  const panel=tab==='בריאות ונפש' && document.querySelector('.hani-content section.hani-panel table.hani-weekly')?.closest('section.hani-panel');
   if(!panel){if(old)old.remove(); const modal=document.getElementById('cj-breathe-dialog'); if(modal?.open)modal.close(); return;}
-  if(old&&old.previousElementSibling===panel)return;
+  if(old&&old.nextElementSibling===panel)return;
   if(old)old.remove();
   const frame=document.createElement('section'); frame.className='hani-panel hani-stone cj-breathe-panel';
   const h=document.createElement('h2'); h.textContent='נשימה לנשמה שלי';
   const desc=document.createElement('p');desc.textContent='תרגיל נשימה מודרך עם מוזיקה וציוץ ציפורים';
   const b=document.createElement('button');b.id=id;b.type='button';b.textContent='נשימה • 2 דקות';b.setAttribute('aria-haspopup','dialog');
-  b.addEventListener('click',() => open(b));frame.append(h,desc,b);panel.after(frame);
+  b.addEventListener('click',() => open(b));frame.append(h,desc,b);panel.before(frame);
  }
  function open(entry){
   if(document.getElementById('cj-breathe-dialog'))return;
