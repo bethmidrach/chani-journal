@@ -12,6 +12,10 @@
    if(!document.querySelector('.hani-photo-credit')){var c=document.createElement('a');c.className='hani-photo-credit';c.href='https://commons.wikimedia.org/wiki/File:Leather_trunk_handle.jpg';c.target='_blank';c.rel='noopener noreferrer';c.textContent='רצועת העור: Leather trunk handle · צילום Mariojan · רישיון CC BY-SA 4.0';(document.querySelector('.hani-content')||app).append(c);}
   }
   var heads=[].slice.call(document.querySelectorAll('.hani-panel h2'));
+  var hyh=heads.find(function(x){return x.textContent.trim()==='היום יום';});
+  if(hyh){var hp=hyh.closest('.hani-panel');var hl=hp.querySelector('.hani-hy-link');
+   if(hp.querySelector('.hani-hy-body')){if(hl)hl.remove();}
+   else if(!hl){var ha=document.createElement('a');ha.className='hani-hy-link';ha.href='https://luach.day/hayom-yom/';ha.target='_blank';ha.rel='noopener noreferrer';ha.textContent='לקריאת היום יום בעברית';hyh.after(ha);}}
   var h=heads.find(function(x){return x.textContent.trim()==='שער הביטחון';});
   if(h){var panel=h.closest('.hani-panel');
    var render=function(){var e=(window.HANI_BITACHON||{})[day()];if(!e)return;var p=panel.querySelector('p');if(p&&p.textContent!==e.text)p.textContent=e.text;var sm=panel.querySelector('small');if(sm&&e.source&&sm.textContent!==e.source)sm.textContent=e.source;};
