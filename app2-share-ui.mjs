@@ -1,5 +1,5 @@
 // app2-share-ui.mjs - adds the automatic-sharing entry row and a one-time notice to the journal home.
-const NOTICE_KEY = "app2-share-notice-v2";
+const NOTICE_KEY = "app2-share-notice-v3";
 const BROKER = "https://app2-share-prod.web.app/owner.html";
 const STYLE_ID = "app2-share-style";
 
@@ -58,7 +58,7 @@ function addNotice() {
   p.textContent = "נוסף כפתור קטן: שיתוף היומן עם א״ש. הוא כבוי עד שתבחרי להפעיל אותו, ואפשר לסגור את ההודעה בלי לשתף.";
   const mail = document.createElement("p");
   mail.className = "app2-notice-email";
-  mail.append(document.createTextNode("להתחברות בחרי את האימייל "));
+  mail.append(document.createTextNode("להתחברות לחצי על ״שיתוף היומן עם א״ש״ בראש המסך, והתחברי דרך האימייל "));
   const addr = document.createElement("span");
   addr.dir = "ltr";
   addr.style.unicodeBidi = "isolate";
