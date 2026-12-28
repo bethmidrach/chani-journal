@@ -33,7 +33,7 @@ function addRow(host) {
   b.id = "app2-open-sharing";
   b.className = "app2-open-sharing";
   const label = document.createElement("span");
-  label.textContent = "שיתוף אוטומטי של היומן";
+  label.textContent = "שיתוף היומן עם א״ש";
   const state = document.createElement("span");
   state.className = "app2-state";
   state.textContent = "כבוי";
@@ -55,7 +55,7 @@ function addNotice() {
   const h = document.createElement("h2");
   h.textContent = "אפשרות חדשה ביומן";
   const p = document.createElement("p");
-  p.textContent = "נוסף כפתור קטן: שיתוף אוטומטי של היומן. הוא כבוי עד שתבחרי להפעיל אותו, ואפשר לסגור את ההודעה בלי לשתף.";
+  p.textContent = "נוסף כפתור קטן: שיתוף היומן עם א״ש. הוא כבוי עד שתבחרי להפעיל אותו, ואפשר לסגור את ההודעה בלי לשתף.";
   const ok = document.createElement("button");
   ok.type = "button";
   ok.textContent = "הבנתי";
